@@ -1,8 +1,11 @@
 name: Daily UKSSSC Question Fetcher
 on:
   schedule:
-    - cron: '30 0 * * *' # Runs daily at 6:00 AM IST
-  workflow_dispatch:       # Allows manual 1-tap run from your phone
+    - cron: '30 0 * * *' # 6:00 AM IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
