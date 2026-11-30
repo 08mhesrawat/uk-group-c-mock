@@ -1,0 +1,22 @@
+name: Daily UKSSSC Question Fetcher
+on:
+  schedule:
+    - cron: '30 0 * * *' # Runs daily at 6:00 AM IST
+  workflow_dispatch:       # Allows manual 1-tap run from your phone
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4 deep-translator
+      - run: python daily_fetcher.py
+      - run: |
+          git config user.name "MockBot"
+          git config user.email "bot@users.noreply.github.com"
+          git add uk_group_c.db daily_test.json
+          git commit -m "Daily non-repeating test update" || exit 0
+          git push
